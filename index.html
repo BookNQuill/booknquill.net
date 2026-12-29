@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>BookNQuill, coming soon</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Tell Quill how your Minecraft textures should look. He redraws them pixel by pixel while you watch. Coming soon.">
+<meta name="theme-color" content="#121212">
+<link rel="canonical" href="https://booknquill.net/">
+<meta property="og:type" content="website"><meta property="og:url" content="https://booknquill.net/">
+<meta property="og:title" content="BookNQuill, coming soon">
+<meta property="og:description" content="Tell Quill how your Minecraft textures should look. He redraws them pixel by pixel while you watch.">
+<meta property="og:image" content="https://booknquill.net/share.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Quill, a small green pixel book with a feather, in his room">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preload" href="manrope.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+/* Framsidan innan sidan öppnar. Samma mått och färger som startsidan i app/index.html. Inget hämtas från andra och inget samlas in. */
+@font-face{font-family:Manrope;src:url(manrope.woff2) format("woff2");font-weight:200 800;font-display:swap}
+:root{color-scheme:dark;--bg:#121212;--deep:#0d0d0d;--line:#2e2e2e;--edge:#393939;--dim:#4d4d4d;--ink:#fafafa;--soft:#b4b4b4;--mute:#949494;--pri:#8fbf8f;--side:max(24px,calc(50vw - 600px))}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;min-height:100vh;min-height:100svh;background:var(--bg);color:var(--ink);font:400 16px/1.5 Manrope,system-ui,sans-serif;letter-spacing:-.007em;display:flex;flex-direction:column;overflow-x:clip}
+h1,h2,p{margin:0;font-weight:400}
+:focus-visible{outline:2px solid var(--pri);outline-offset:2px}
+header{display:flex;align-items:center;gap:8px;padding:18px var(--side)}header svg{width:28px;height:28px}
+main{flex:1;display:flex;flex-direction:column;justify-content:center;padding:40px 0 56px}
+.hero{--p:10px;padding:0 var(--side);text-align:center}
+.hero h1{width:fit-content;margin-inline:auto;translate:calc(var(--s,0)*var(--p));display:flex;align-items:baseline;justify-content:center;gap:.3em;font-size:calc(10.2*var(--p));line-height:1;letter-spacing:-.035em}
+#hword{position:relative;top:calc(3*var(--p));flex:none;height:calc(13*var(--p));image-rendering:pixelated}
+.hero p{color:var(--soft);max-width:46ch;margin:52px auto 0;text-wrap:balance}
+.room{margin:56px var(--side) 0;border:1px solid var(--line);border-radius:16px;background:var(--deep);overflow:hidden}
+.scene{--u:8px;position:relative;padding-top:20px;overflow:hidden}
+#room{display:block;height:calc(26*var(--u));image-rendering:pixelated}
+#quill{position:absolute;left:0;bottom:calc(2*var(--u));width:calc(16*var(--u));height:calc(16*var(--u));image-rendering:pixelated;transform-origin:50% 100%}
+.bar{display:flex;align-items:center;gap:24px;padding:20px 24px;background:var(--bg);border-top:1px solid var(--line)}
+.bar div{flex:1}.bar h2{font-size:18px}.bar p{color:var(--soft);font-size:14px;margin-top:2px;text-wrap:balance}
+.mail{min-height:40px;padding:8px 16px;border:1px solid var(--edge);border-radius:9999px;display:inline-flex;align-items:center;justify-content:center;font-size:14px;line-height:1.43;color:inherit;text-decoration:none;transition:background .12s,border-color .12s}
+.mail:hover{border-color:var(--dim);background:#ffffff0a}
+footer{padding:0 var(--side) 32px;color:var(--mute);font-size:12px;text-align:center;text-wrap:balance}
+@media(max-width:1180px){.hero{--p:8px}}
+@media(max-width:960px){.hero{--p:6px}}
+@media(max-width:860px){:root{--side:16px}}
+@media(max-width:700px){main{padding:24px 0 40px}.hero{--p:7px}.hero h1{translate:none;flex-direction:column;align-items:center;gap:12px;font-size:44px}#hword{top:0;translate:calc(var(--s,0)*var(--p))}.hero p{margin-top:32px}
+  .room{margin-top:40px}.scene{--u:4px}.bar{flex-direction:column;align-items:stretch;gap:16px;padding:16px}}
+@media(max-width:385px){.hero{--p:6px}}
+@media(max-width:350px){.hero{--p:5px}}
+@media(prefers-reduced-motion:no-preference){.hero h1,#hword{transition:translate .9s cubic-bezier(.4,0,.2,1)}}
+</style></head><body>
+<header><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="#8fbf8f" d="M11.2 20.5C8.8 18.8 5.6 18.2 2 18.6V6.2c3.6-.4 6.8.3 9.2 2.2zM12.8 20.5V19c3-1.1 5.4-2.9 7.1-5.3l2.1-.2v5.1c-3.6-.4-6.8.2-9.2 1.9z"/><path fill="#fafafa" d="M12.8 17.2C12.6 10.4 15.6 4.6 22 2c.7 6.6-2.6 12.5-9.2 15.2z"/></svg><span>BookNQuill</span></header>
+<main>
+<section class="hero"><h1 aria-label="Make it yours"><span>Make it</span><canvas id="hword" aria-hidden="true"></canvas></h1><p>Tell Quill how your Minecraft textures should look. He redraws them pixel by pixel while you watch.</p></section>
+<section class="room" aria-labelledby="soon"><div class="scene" role="img" aria-label="Quill, a small green book with a feather, in his room"><canvas id="room"></canvas><canvas id="quill" width="16" height="16"></canvas></div>
+<div class="bar"><div><h2 id="soon">Coming soon</h2><p>Quill is still getting things ready. Questions are welcome.</p></div><a class="mail" href="mailto:hello@booknquill.net">hello@booknquill.net</a></div></section>
+</main>
+<footer>NOT AN OFFICIAL MINECRAFT SERVICE. NOT APPROVED BY OR ASSOCIATED WITH MOJANG OR MICROSOFT.</footer>
+<script src="hero.js"></script><script src="quill.js"></script>
+</body></html>
